@@ -1,0 +1,45 @@
+name: Spec correction or open gap
+description: Report a wrong token, curve, spring, or API — or submit primary-source evidence to close an open gap.
+title: "[spec]: "
+labels: ["spec"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This skill updates spec values only from primary Google sources (`verified-source`) or real browser/compiler measurements (`verified-test`).
+  - type: dropdown
+    id: era
+    attributes:
+      label: Material version / area
+      options:
+        - MD1 (2014–2017)
+        - MD2 / GM2 (2018–2021)
+        - Material 3 / Material You (2021+)
+        - M3 Expressive (2025–2026)
+        - Motion / Springs / Choreography
+        - Interaction & Accessibility
+        - Platform — Web
+        - Platform — Jetpack Compose
+        - Platform — Flutter
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Reference file or Open Gap ID
+      placeholder: "e.g. references/motion.md §7, or G-001"
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      placeholder: Describe the current value/snippet and what the correct behavior or value is.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (primary source URL or measurement)
+      description: Link to Compose material3 / MDC / Flutter / Material Web source, official m3.material.io spec, or attach a measured browser/compiler verification.
+      placeholder: "verified-source: https://..."
+    validations:
+      required: true

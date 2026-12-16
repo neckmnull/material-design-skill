@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="412" viewBox="0 0 1200 412" role="img" aria-labelledby="t d">
+  <title id="t">One screen across four Material Design eras</title>
+  <desc id="d">Side-by-side comparison of MD1 (2014), MD2 (2018), Material 3 (2021), and M3 Expressive (2025) showing exact color roles, corners, shadows, typography, buttons, and FABs.</desc>
+  <defs>
+    <clipPath id="sc0"><rect x="41" y="78" width="242" height="248" rx="18"/></clipPath><clipPath id="mc0"><rect x="63" y="154" width="198" height="42" rx="0"/></clipPath><clipPath id="sc1"><rect x="333" y="78" width="242" height="248" rx="18"/></clipPath><clipPath id="mc1"><rect x="355" y="146" width="198" height="42" rx="3"/></clipPath><clipPath id="sc2"><rect x="625" y="78" width="242" height="248" rx="18"/></clipPath><clipPath id="mc2"><rect x="647" y="148" width="198" height="42" rx="8"/></clipPath><clipPath id="sc3"><rect x="917" y="78" width="242" height="248" rx="18"/></clipPath><clipPath id="mc3"><rect x="939" y="154" width="198" height="42" rx="13"/></clipPath>
+  </defs>
+  <rect width="1200" height="412" rx="28" fill="#1D1B20" stroke="#36343B" stroke-width="1"/>
+  <g>
+    <rect x="25" y="22" width="274" height="368" rx="22" fill="#211F26" stroke="#36343B" stroke-width="1"/>
+    <text x="43" y="46" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.4" fill="#CAC4D0">MD1 · 2014</text>
+    <text x="43" y="67" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E6E0E9">Paper &amp; Ink</text>
+
+    <rect x="38" y="75" width="248" height="254" rx="21" fill="#36343B"/>
+    <g clip-path="url(#sc0)">
+      <rect x="41" y="78" width="242" height="248" fill="#FAFAFA"/>
+      <rect x="41" y="78" width="242" height="54" fill="#3F51B5"/>
+      <rect x="41" y="132" width="242" height="4" fill="#000000" opacity="0.14"/>
+      <text x="55" y="120" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF">Inbox</text>
+
+      <rect x="53" y="146" width="218" height="120" rx="2" fill="#000000" opacity="0.14"/><rect x="52.5" y="145" width="219" height="120" rx="2" fill="#000000" opacity="0.08"/>
+      <rect x="53" y="144" width="218" height="120" rx="2" fill="#FFFFFF"/>
+      <g clip-path="url(#mc0)">
+        <rect x="63" y="154" width="198" height="42" rx="0" fill="#C5CAE9"/>
+        <circle cx="237" cy="192" r="24" fill="#FF4081"/>
+      </g>
+      <text x="63" y="212" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#212121">Weekend in the hills</text>
+      <text x="63" y="227" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#616161" opacity="0.82">3 photos · shared by Mia</text>
+
+      <rect x="63" y="233" width="104" height="24" rx="2" fill="#000000" opacity="0.22"/>
+      <rect x="63" y="231" width="104" height="24" rx="2" fill="#3F51B5"/>
+      <text x="115.0" y="246.5" text-anchor="middle" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.6" fill="#FFFFFF">OPEN ALBUM</text>
+
+      
+      <circle cx="73" cy="293" r="11" fill="#9FA8DA"/>
+      <rect x="92" y="285" width="76" height="6" rx="3" fill="#212121" opacity="0.72"/>
+      <rect x="92" y="296" width="52" height="5" rx="2.5" fill="#616161" opacity="0.45"/>
+
+      <rect x="235" y="281" width="36" height="36" rx="18" fill="#000000" opacity="0.22"/>
+      <rect x="235" y="278" width="36" height="36" rx="18" fill="#FF4081"/>
+      <path d="M247.0 302.0 L248.0 297.0 L256.0 289.0 L260.0 293.0 L252.0 301.0 Z" fill="#FFFFFF"/>
+    </g>
+
+    <text x="43" y="354" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">curve  0.4, 0, 0.2, 1 · 300ms</text>
+    <text x="43" y="372" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">shape  2dp · 3-layer shadows</text>
+  </g>
+  <g>
+    <rect x="317" y="22" width="274" height="368" rx="22" fill="#211F26" stroke="#36343B" stroke-width="1"/>
+    <text x="335" y="46" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.4" fill="#CAC4D0">MD2 / GM2 · 2018</text>
+    <text x="335" y="67" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E6E0E9">Material Theming</text>
+
+    <rect x="330" y="75" width="248" height="254" rx="21" fill="#36343B"/>
+    <g clip-path="url(#sc1)">
+      <rect x="333" y="78" width="242" height="248" fill="#FFFFFF"/>
+      <rect x="333" y="78" width="242" height="46" fill="#6200EE"/>
+      <rect x="333" y="124" width="242" height="4" fill="#000000" opacity="0.14"/>
+      <text x="347" y="112" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Inbox</text>
+
+      <rect x="345" y="138" width="218" height="120" rx="4" fill="#000000" opacity="0.14"/><rect x="344.5" y="137" width="219" height="120" rx="4" fill="#000000" opacity="0.08"/>
+      <rect x="345" y="136" width="218" height="120" rx="4" fill="#FFFFFF"/>
+      <g clip-path="url(#mc1)">
+        <rect x="355" y="146" width="198" height="42" rx="3" fill="#EDE7F6"/>
+        <circle cx="529" cy="184" r="24" fill="#03DAC6"/>
+      </g>
+      <text x="355" y="204" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#212121">Weekend in the hills</text>
+      <text x="355" y="219" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#616161" opacity="0.82">3 photos · shared by Mia</text>
+
+      <rect x="355" y="225" width="104" height="24" rx="4" fill="#000000" opacity="0.22"/>
+      <rect x="355" y="223" width="104" height="24" rx="4" fill="#6200EE"/>
+      <text x="407.0" y="238.5" text-anchor="middle" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.0" fill="#FFFFFF">OPEN ALBUM</text>
+
+      
+      <circle cx="365" cy="285" r="11" fill="#B39DDB"/>
+      <rect x="384" y="277" width="76" height="6" rx="3" fill="#212121" opacity="0.72"/>
+      <rect x="384" y="288" width="52" height="5" rx="2.5" fill="#616161" opacity="0.45"/>
+
+      <rect x="527" y="281" width="36" height="36" rx="18" fill="#000000" opacity="0.22"/>
+      <rect x="527" y="278" width="36" height="36" rx="18" fill="#03DAC6"/>
+      <path d="M539.0 302.0 L540.0 297.0 L548.0 289.0 L552.0 293.0 L544.0 301.0 Z" fill="#111111"/>
+    </g>
+
+    <text x="335" y="354" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">fade-through 300ms @ 30%</text>
+    <text x="335" y="372" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">shape  4px · dark #121212+%</text>
+  </g>
+  <g>
+    <rect x="609" y="22" width="274" height="368" rx="22" fill="#211F26" stroke="#36343B" stroke-width="1"/>
+    <text x="627" y="46" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.4" fill="#CAC4D0">M3 · 2021</text>
+    <text x="627" y="67" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E6E0E9">Material You</text>
+
+    <rect x="622" y="75" width="248" height="254" rx="21" fill="#36343B"/>
+    <g clip-path="url(#sc2)">
+      <rect x="625" y="78" width="242" height="248" fill="#141218"/>
+      <rect x="625" y="78" width="242" height="48" fill="#141218"/>
+      
+      <text x="639" y="114" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" fill="#E6E0E9">Inbox</text>
+
+      
+      <rect x="637" y="138" width="218" height="120" rx="12" fill="#36343B"/>
+      <g clip-path="url(#mc2)">
+        <rect x="647" y="148" width="198" height="42" rx="8" fill="#4F378B"/>
+        <circle cx="821" cy="186" r="24" fill="#633B48"/>
+      </g>
+      <text x="647" y="206" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E6E0E9">Weekend in the hills</text>
+      <text x="647" y="221" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CAC4D0" opacity="0.82">3 photos · shared by Mia</text>
+
+      
+      <rect x="647" y="223" width="104" height="26" rx="14" fill="#D0BCFF"/>
+      <text x="699.0" y="239.5" text-anchor="middle" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.1" fill="#381E72">Open album</text>
+
+      
+      <circle cx="657" cy="287" r="11" fill="#4F378B"/>
+      <rect x="676" y="279" width="76" height="6" rx="3" fill="#E6E0E9" opacity="0.72"/>
+      <rect x="676" y="290" width="52" height="5" rx="2.5" fill="#CAC4D0" opacity="0.45"/>
+
+      <rect x="817" y="279" width="38" height="38" rx="12" fill="#000000" opacity="0.22"/>
+      <rect x="817" y="276" width="38" height="38" rx="12" fill="#4F378B"/>
+      <path d="M830.0 301.0 L831.0 296.0 L839.0 288.0 L843.0 292.0 L835.0 300.0 Z" fill="#EADDFF"/>
+    </g>
+
+    <text x="627" y="354" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">emph-decel 0.05,0.7,0.1,1</text>
+    <text x="627" y="372" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">shape  12dp · tonal surfaces</text>
+  </g>
+  <g>
+    <rect x="901" y="22" width="274" height="368" rx="22" fill="#211F26" stroke="#D0BCFF" stroke-width="1.5"/>
+    <text x="919" y="46" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.4" fill="#D0BCFF">M3 EXPRESSIVE · 2025</text>
+    <text x="919" y="67" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E6E0E9">Springs &amp; Shapes</text>
+
+    <rect x="914" y="75" width="248" height="254" rx="21" fill="#36343B"/>
+    <g clip-path="url(#sc3)">
+      <rect x="917" y="78" width="242" height="248" fill="#211F26"/>
+      <rect x="917" y="78" width="242" height="54" fill="#211F26"/>
+      
+      <text x="931" y="120" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#E6E0E9">Inbox</text>
+
+      
+      <rect x="929" y="144" width="218" height="126" rx="20" fill="#4F378B"/>
+      <g clip-path="url(#mc3)">
+        <rect x="939" y="154" width="198" height="42" rx="13" fill="#141218"/>
+        <path d="M1136.48,195.17L1136.08,196.12L1135.33,196.96L1134.31,197.67L1133.15,198.26L1131.97,198.78L1130.91,199.27L1130.08,199.81L1129.52,200.46L1129.25,201.28L1129.22,202.27L1129.34,203.43L1129.51,204.70L1129.60,206.01L1129.52,207.25L1129.19,208.32L1128.58,209.16L1127.70,209.69L1126.60,209.93L1125.35,209.91L1124.06,209.70L1122.81,209.43L1121.66,209.20L1120.67,209.15L1119.84,209.35L1119.14,209.85L1118.53,210.64L1117.95,211.64L1117.33,212.77L1116.64,213.88L1115.85,214.84L1114.95,215.52L1113.96,215.83L1112.93,215.75L1111.90,215.29L1110.91,214.54L1109.99,213.61L1109.13,212.66L1108.34,211.80L1107.57,211.18L1106.77,210.85L1105.92,210.84L1104.96,211.12L1103.90,211.59L1102.74,212.15L1101.53,212.64L1100.32,212.94L1099.19,212.96L1098.21,212.64L1097.43,211.97L1096.86,210.99L1096.50,209.80L1096.30,208.51L1096.17,207.23L1096.03,206.07L1095.78,205.11L1095.33,204.38L1094.64,203.87L1093.70,203.54L1092.56,203.29L1091.30,203.06L1090.03,202.75L1088.87,202.29L1087.95,201.64L1087.35,200.80L1087.11,199.79L1087.22,198.67L1087.63,197.50L1088.23,196.33L1088.88,195.23L1089.44,194.21L1089.80,193.28L1089.87,192.42L1089.61,191.61L1089.05,190.78L1088.27,189.92L1087.39,188.99L1086.54,187.99L1085.88,186.93L1085.51,185.87L1085.52,184.83L1085.92,183.88L1086.67,183.04L1087.69,182.33L1088.85,181.74L1090.03,181.22L1091.09,180.73L1091.92,180.19L1092.48,179.54L1092.75,178.72L1092.78,177.73L1092.66,176.57L1092.49,175.30L1092.40,173.99L1092.48,172.75L1092.81,171.68L1093.42,170.84L1094.30,170.31L1095.40,170.07L1096.65,170.09L1097.94,170.30L1099.19,170.57L1100.34,170.80L1101.33,170.85L1102.16,170.65L1102.86,170.15L1103.47,169.36L1104.05,168.36L1104.67,167.23L1105.36,166.12L1106.15,165.16L1107.05,164.48L1108.04,164.17L1109.07,164.25L1110.10,164.71L1111.09,165.46L1112.01,166.39L1112.87,167.34L1113.66,168.20L1114.43,168.82L1115.23,169.15L1116.08,169.16L1117.04,168.88L1118.10,168.41L1119.26,167.85L1120.47,167.36L1121.68,167.06L1122.81,167.04L1123.79,167.36L1124.57,168.03L1125.14,169.01L1125.50,170.20L1125.70,171.49L1125.83,172.77L1125.97,173.93L1126.22,174.89L1126.67,175.62L1127.36,176.13L1128.30,176.46L1129.44,176.71L1130.70,176.94L1131.97,177.25L1133.13,177.71L1134.05,178.36L1134.65,179.20L1134.89,180.21L1134.78,181.33L1134.37,182.50L1133.77,183.67L1133.12,184.77L1132.56,185.79L1132.20,186.72L1132.13,187.58L1132.39,188.39L1132.95,189.22L1133.73,190.08L1134.61,191.01L1135.46,192.01L1136.12,193.07L1136.49,194.13Z" fill="#633B48"/>
+      </g>
+      <text x="939" y="212" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EADDFF">Weekend in the hills</text>
+      <text x="939" y="227" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#EADDFF" opacity="0.82">3 photos · shared by Mia</text>
+
+      
+      <rect x="939" y="231" width="112" height="30" rx="16" fill="#D0BCFF"/>
+      <text x="995.0" y="249.5" text-anchor="middle" font-family="'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.1" fill="#381E72">Open album</text>
+
+      <rect x="929" y="280" width="218" height="38" rx="13" fill="#141218"/>
+      <circle cx="949" cy="299" r="11" fill="#633B48"/>
+      <rect x="968" y="291" width="76" height="6" rx="3" fill="#E6E0E9" opacity="0.72"/>
+      <rect x="968" y="302" width="52" height="5" rx="2.5" fill="#CAC4D0" opacity="0.45"/>
+
+      <rect x="1101" y="271" width="46" height="46" rx="14" fill="#000000" opacity="0.22"/>
+      <rect x="1101" y="268" width="46" height="46" rx="14" fill="#633B48"/>
+      <path d="M1118.0 297.0 L1119.0 292.0 L1127.0 284.0 L1131.0 288.0 L1123.0 296.0 Z" fill="#FFD8E4"/>
+    </g>
+
+    <text x="919" y="354" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">springs 800/0.6 · 380/0.8</text>
+    <text x="919" y="372" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#CAC4D0">shape  28dp · 35 morph shapes</text>
+  </g>
+</svg>

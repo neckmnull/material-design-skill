@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Showcase
+    url: https://neckmnull.github.io/material-design-skill/
+    about: Interactive four-era switcher, curve/spring Motion Lab, and 35 morphing shapes.
+  - name: Open Gaps & Learnings
+    url: https://github.com/neckmnull/material-design-skill/blob/main/google-material-design/LEARNINGS.md
+    about: Current list of unverified open gaps (G-001..G-004) and evidence-backed fixes.
