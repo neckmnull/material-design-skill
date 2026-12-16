@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material Design skill — from paper to springs</title>
+<meta name="description" content="A Claude Code skill that knows every Material Design version, MD1 to M3 Expressive: tokens, curves, springs, choreography and rules. It improves itself from evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<style>
+/* Page built with the skill itself: M3 Expressive-era tokens.
+   Tonal palette is approximated in OKLCH from one seed hue (--h); the skill documents the real HCT pipeline. */
+@property --h { syntax:'<number>'; inherits:true; initial-value:300; }
+:root{
+  --h:300;
+  color-scheme:light;
+  --primary:oklch(.47 .17 var(--h)); --on-primary:oklch(1 0 0);
+  --primary-container:oklch(.92 .06 var(--h)); --on-primary-container:oklch(.36 .12 var(--h));
+  --secondary:oklch(.5 .04 var(--h)); --secondary-container:oklch(.91 .035 var(--h)); --on-secondary-container:oklch(.37 .03 var(--h));
+  --tertiary:oklch(.5 .1 calc(var(--h) + 60)); --tertiary-container:oklch(.91 .06 calc(var(--h) + 60)); --on-tertiary-container:oklch(.37 .09 calc(var(--h) + 60));
+  --surface:oklch(.985 .008 var(--h)); --surface-container-lowest:oklch(1 0 0); --surface-container-low:oklch(.965 .01 var(--h)); --surface-container:oklch(.95 .012 var(--h));
+  --surface-container-high:oklch(.935 .013 var(--h)); --surface-container-highest:oklch(.915 .014 var(--h));
+  --on-surface:oklch(.22 .01 var(--h)); --on-surface-variant:oklch(.42 .02 var(--h));
+  --outline:oklch(.58 .02 var(--h)); --outline-variant:oklch(.84 .015 var(--h));
+  --inverse-surface:oklch(.3 .01 var(--h)); --inverse-on-surface:oklch(.95 .01 var(--h)); --inverse-primary:oklch(.82 .1 var(--h));
+
+  --brand:'Google Sans Flex','Roboto Flex',Roboto,system-ui,sans-serif;
+  --plain:'Roboto Flex',Roboto,system-ui,sans-serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+
+  --ease-standard:cubic-bezier(.2,0,0,1);
+  --ease-emph-decel:cubic-bezier(.05,.7,.1,1);
+  --ease-emph-accel:cubic-bezier(.3,0,.8,.15);
+  transition:--h 700ms cubic-bezier(.2,0,0,1);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --primary:oklch(.82 .1 var(--h)); --on-primary:oklch(.3 .12 var(--h));
+  --primary-container:oklch(.4 .13 var(--h)); --on-primary-container:oklch(.92 .06 var(--h));
+  --secondary:oklch(.8 .04 var(--h)); --secondary-container:oklch(.38 .035 var(--h)); --on-secondary-container:oklch(.91 .035 var(--h));
+  --tertiary:oklch(.82 .08 calc(var(--h) + 60)); --tertiary-container:oklch(.4 .08 calc(var(--h) + 60)); --on-tertiary-container:oklch(.91 .06 calc(var(--h) + 60));
+  --surface:oklch(.17 .01 var(--h)); --surface-container-lowest:oklch(.14 .01 var(--h)); --surface-container-low:oklch(.21 .012 var(--h)); --surface-container:oklch(.23 .012 var(--h));
+  --surface-container-high:oklch(.27 .012 var(--h)); --surface-container-highest:oklch(.31 .012 var(--h));
+  --on-surface:oklch(.93 .01 var(--h)); --on-surface-variant:oklch(.8 .02 var(--h));
+  --outline:oklch(.62 .02 var(--h)); --outline-variant:oklch(.4 .015 var(--h));
+  --inverse-surface:oklch(.92 .01 var(--h)); --inverse-on-surface:oklch(.3 .01 var(--h)); --inverse-primary:oklch(.47 .17 var(--h));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--surface);color:var(--on-surface);font:400 16px/24px var(--plain);letter-spacing:.5px;-webkit-font-smoothing:antialiased;
+  transition:background-color 300ms var(--ease-standard),color 300ms var(--ease-standard)}
+a{color:inherit}
+::selection{background:var(--primary-container);color:var(--on-primary-container)}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;width:1em;height:1em;overflow:hidden;white-space:nowrap;flex:none;
+  font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none}
+.ms.fill{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0 32px}
+
+/* ---------- state layer + focus ---------- */
+.stateful{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stateful::before{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;pointer-events:none;transition:opacity 150ms linear}
+.stateful:hover::before{opacity:.08}
+.stateful:focus-visible::before{opacity:.10}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.ripple{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;opacity:0;z-index:-1}
+
+/* ---------- top app bar: surface -> surfaceContainer on scroll ---------- */
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);transition:background-color var(--sp-default-effects-ms,166ms) var(--sp-default-effects,linear)}
+.topbar.scrolled{background:var(--surface-container)}
+.topbar .wrap{height:72px;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:12px;font:600 20px/28px var(--brand);letter-spacing:0;text-decoration:none;margin-right:auto}
+.logo svg{width:36px;height:36px}
+.logo path{fill:var(--primary)}
+.navlinks{display:flex;gap:4px}
+.navlinks a{font:500 14px/20px var(--plain);letter-spacing:.1px;text-decoration:none;padding:10px 14px;border-radius:999px;color:var(--on-surface-variant)}
+.icon-btn{width:48px;height:48px;border:0;border-radius:999px;background:none;color:var(--on-surface-variant);display:grid;place-items:center;padding:0}
+@media (max-width:900px){.navlinks{display:none}}
+
+/* ---------- buttons (M3E sizes, round -> square press morph on effects spring) ---------- */
+.btn{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;text-decoration:none;white-space:nowrap;
+  transition:border-radius var(--sp-default-effects-ms,166ms) var(--sp-default-effects,linear),background-color 200ms var(--ease-standard),color 200ms var(--ease-standard)}
+.btn.s{height:40px;padding:0 16px;font:500 14px/20px var(--plain);letter-spacing:.1px}
+.btn.s:active{border-radius:8px}
+.btn.m{height:56px;padding:0 24px;font:500 16px/24px var(--plain);letter-spacing:.15px}
+.btn.m:active{border-radius:12px}
+.btn.filled{background:var(--primary);color:var(--on-primary)}
+.btn.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.btn.outlined{background:none;color:var(--on-surface-variant);box-shadow:inset 0 0 0 1px var(--outline-variant)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 24px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border-radius:8px;background:var(--tertiary-container);color:var(--on-tertiary-container);font:500 14px/20px var(--plain);letter-spacing:.1px}
+h1{font:500 clamp(44px,7vw,88px)/1.02 var(--brand);letter-spacing:-.02em;margin:20px 0 20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--primary)}
+.lede{font:400 20px/30px var(--plain);letter-spacing:.1px;color:var(--on-surface-variant);max-width:560px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.seeds{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seeds-label{font:500 12px/16px var(--plain);letter-spacing:.5px;color:var(--on-surface-variant);margin-right:4px}
+.seed{width:40px;height:40px;border-radius:999px;border:0;padding:0;background:oklch(.62 .16 var(--sh));
+  transition:border-radius var(--sp-fast-spatial-ms,272ms) var(--sp-fast-spatial,ease),box-shadow 200ms var(--ease-standard)}
+.seed[aria-pressed=true]{border-radius:12px;box-shadow:0 0 0 3px var(--surface),0 0 0 5px oklch(.62 .16 var(--sh))}
+.hero-art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#heroShape path{fill:var(--primary-container)}
+#heroShape2{inset:auto -2% -2% auto;width:42%;height:42%}
+#heroShape2 path{fill:var(--tertiary-container)}
+.hero-chip{position:absolute;left:8%;top:12%;background:var(--surface-container-lowest,var(--surface));color:var(--on-surface);border-radius:16px;padding:12px 16px;
+  box-shadow:0 2px 6px 2px rgb(0 0 0 / .08),0 1px 2px rgb(0 0 0 / .16);font:500 14px/20px var(--plain);display:flex;gap:10px;align-items:center}
+.hero-chip b{font:600 13px/16px var(--mono);color:var(--primary)}
+.hero-chip.two{left:auto;right:4%;top:46%}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:380px}}
+
+/* ---------- section heads ---------- */
+.kicker{font:500 14px/20px var(--mono);letter-spacing:.5px;color:var(--primary)}
+h2{font:500 clamp(32px,4.4vw,52px)/1.1 var(--brand);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
+.sub{font:400 18px/28px var(--plain);color:var(--on-surface-variant);max-width:680px;margin:0 0 40px}
+
+/* ---------- connected button group (era switcher) ---------- */
+.group{display:inline-flex;gap:2px;padding:0;margin-bottom:28px;flex-wrap:wrap}
+.group .btn{height:48px;padding:0 22px;font:500 15px/20px var(--plain);background:var(--surface-container-high);color:var(--on-surface-variant);border-radius:8px;
+  transition:border-radius var(--sp-default-effects-ms,166ms) var(--sp-default-effects,linear),background-color 200ms var(--ease-standard),color 200ms var(--ease-standard),
+             padding var(--sp-fast-spatial-ms,272ms) var(--sp-fast-spatial,ease)}
+.group .btn:first-child{border-radius:999px 8px 8px 999px}
+.group .btn:last-child{border-radius:8px 999px 999px 8px}
+.group .btn:active{padding:0 30px}
+.group .btn[aria-pressed=true]{background:var(--secondary-container);color:var(--on-secondary-container);border-radius:999px}
+
+/* ---------- era stage ---------- */
+.eras{display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:start}
+@media (max-width:900px){.eras{grid-template-columns:1fr}}
+.device{width:360px;max-width:100%;height:640px;border-radius:40px;padding:10px;background:var(--surface-container-highest);margin:0 auto;box-shadow:0 30px 60px -30px rgb(0 0 0 / .35)}
+.stage{height:100%;border-radius:32px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:var(--e-bg);color:var(--e-on-bg);font-family:var(--e-font);
+  transition:background-color var(--e-dur) var(--e-ease),color var(--e-dur) var(--e-ease)}
+.stage *{transition-property:background-color,color,border-radius,box-shadow,width,height,font-size,letter-spacing,padding,transform;transition-duration:var(--e-dur);transition-timing-function:var(--e-ease)}
+.e-bar{height:var(--e-bar-h);display:flex;align-items:flex-end;padding:0 20px 14px;background:var(--e-bar-bg);color:var(--e-bar-fg);box-shadow:var(--e-bar-shadow);position:relative;z-index:1}
+.e-bar .t{font:var(--e-title)}
+.e-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px}
+.e-card{background:var(--e-card-bg);color:var(--e-card-fg);border-radius:var(--e-card-r);box-shadow:var(--e-card-shadow);padding:18px}
+.e-card .media{height:110px;border-radius:var(--e-media-r);background:var(--e-media);margin:-2px -2px 14px;position:relative;overflow:hidden}
+.e-card .media::after{content:"";position:absolute;width:90px;height:90px;right:18px;bottom:-24px;border-radius:var(--e-blob-r);background:var(--e-blob)}
+.e-card h4{margin:0 0 4px;font:var(--e-card-title)}
+.e-card p{margin:0 0 16px;font:400 14px/20px var(--e-font);opacity:.78}
+.e-btn{border:0;height:var(--e-btn-h);padding:0 var(--e-btn-pad);border-radius:var(--e-btn-r);background:var(--e-btn-bg);color:var(--e-btn-fg);box-shadow:var(--e-btn-shadow);
+  font:500 14px/20px var(--e-font);letter-spacing:var(--e-btn-track);text-transform:var(--e-btn-case);cursor:pointer}
+.e-btn:active{border-radius:var(--e-btn-r-pressed);box-shadow:var(--e-btn-shadow-pressed)}
+.e-row{display:flex;align-items:center;gap:14px;padding:10px 6px;border-radius:var(--e-row-r);background:var(--e-row-bg)}
+.e-row i{width:40px;height:40px;border-radius:50%;background:var(--e-avatar);flex:none}
+.e-row div{flex:1}.e-row b{display:block;font:500 15px/20px var(--e-font)}.e-row small{font:400 13px/18px var(--e-font);opacity:.7}
+.e-fab{position:absolute;right:18px;bottom:18px;width:var(--e-fab);height:var(--e-fab);border-radius:var(--e-fab-r);border:0;background:var(--e-fab-bg);color:var(--e-fab-fg);
+  box-shadow:var(--e-fab-shadow);display:grid;place-items:center;cursor:pointer}
+.e-fab .ms{font-size:calc(var(--e-fab) * .38)}
+.e-fab:active{box-shadow:var(--e-fab-shadow-pressed);border-radius:var(--e-fab-r-pressed)}
+
+.stage[data-era=md1]{ /* 2014: Indigo 500 + Pink A200, 2dp corners, paper shadows, ALL CAPS */
+  --e-dur:300ms;--e-ease:cubic-bezier(.4,0,.2,1);--e-font:Roboto,'Roboto Flex',sans-serif;
+  --e-bg:#FAFAFA;--e-on-bg:rgba(0,0,0,.87);--e-bar-h:120px;--e-bar-bg:#3F51B5;--e-bar-fg:#fff;--e-bar-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12);
+  --e-title:400 24px/32px Roboto,sans-serif;--e-card-bg:#fff;--e-card-fg:rgba(0,0,0,.87);--e-card-r:2px;--e-media-r:0;--e-media:#C5CAE9;--e-blob:#FF4081;--e-blob-r:50%;
+  --e-card-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 3px 1px -2px rgba(0,0,0,.2),0 1px 5px 0 rgba(0,0,0,.12);--e-card-title:400 20px/28px Roboto,sans-serif;
+  --e-btn-h:36px;--e-btn-pad:16px;--e-btn-r:2px;--e-btn-r-pressed:2px;--e-btn-bg:#3F51B5;--e-btn-fg:#fff;--e-btn-track:.5px;--e-btn-case:uppercase;
+  --e-btn-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 3px 1px -2px rgba(0,0,0,.2),0 1px 5px 0 rgba(0,0,0,.12);--e-btn-shadow-pressed:0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12),0 5px 5px -3px rgba(0,0,0,.2);
+  --e-row-r:0;--e-row-bg:transparent;--e-avatar:#9FA8DA;
+  --e-fab:56px;--e-fab-r:50%;--e-fab-r-pressed:50%;--e-fab-bg:#FF4081;--e-fab-fg:#fff;--e-fab-shadow:0 6px 10px 0 rgba(0,0,0,.14),0 1px 18px 0 rgba(0,0,0,.12),0 3px 5px -1px rgba(0,0,0,.2);
+  --e-fab-shadow-pressed:0 12px 17px 2px rgba(0,0,0,.14),0 5px 22px 4px rgba(0,0,0,.12),0 7px 8px -4px rgba(0,0,0,.2)}
+.stage[data-era=md2]{ /* 2018: #6200EE / #03DAC6, 4px corners, Material Theming */
+  --e-dur:300ms;--e-ease:cubic-bezier(.4,0,.2,1);--e-font:Roboto,'Roboto Flex',sans-serif;
+  --e-bg:#fff;--e-on-bg:rgba(0,0,0,.87);--e-bar-h:96px;--e-bar-bg:#6200EE;--e-bar-fg:#fff;--e-bar-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12);
+  --e-title:500 20px/28px Roboto,sans-serif;--e-card-bg:#fff;--e-card-fg:rgba(0,0,0,.87);--e-card-r:4px;--e-media-r:4px 4px 0 0;--e-media:#EDE7F6;--e-blob:#03DAC6;--e-blob-r:50%;
+  --e-card-shadow:0 2px 1px -1px rgba(0,0,0,.2),0 1px 1px 0 rgba(0,0,0,.14),0 1px 3px 0 rgba(0,0,0,.12);--e-card-title:500 20px/28px Roboto,sans-serif;
+  --e-btn-h:36px;--e-btn-pad:16px;--e-btn-r:4px;--e-btn-r-pressed:4px;--e-btn-bg:#6200EE;--e-btn-fg:#fff;--e-btn-track:1.25px;--e-btn-case:uppercase;
+  --e-btn-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12);--e-btn-shadow-pressed:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);
+  --e-row-r:0;--e-row-bg:transparent;--e-avatar:#B39DDB;
+  --e-fab:56px;--e-fab-r:50%;--e-fab-r-pressed:50%;--e-fab-bg:#03DAC6;--e-fab-fg:#000;--e-fab-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px 0 rgba(0,0,0,.14),0 1px 18px 0 rgba(0,0,0,.12);
+  --e-fab-shadow-pressed:0 7px 8px -4px rgba(0,0,0,.2),0 12px 17px 2px rgba(0,0,0,.14),0 5px 22px 4px rgba(0,0,0,.12)}
+.stage[data-era=m3]{ /* 2021: dynamic color from your seed, tonal surfaces, pill buttons, no app-bar shadow */
+  --e-dur:400ms;--e-ease:cubic-bezier(.05,.7,.1,1);--e-font:'Roboto Flex',Roboto,sans-serif;
+  --e-bg:var(--surface);--e-on-bg:var(--on-surface);--e-bar-h:112px;--e-bar-bg:var(--surface);--e-bar-fg:var(--on-surface);--e-bar-shadow:none;
+  --e-title:400 24px/32px var(--brand);--e-card-bg:var(--surface-container-highest);--e-card-fg:var(--on-surface);--e-card-r:12px;--e-media-r:8px;--e-media:var(--primary-container);--e-blob:var(--tertiary-container);--e-blob-r:50%;
+  --e-card-shadow:none;--e-card-title:400 22px/28px var(--brand);
+  --e-btn-h:40px;--e-btn-pad:24px;--e-btn-r:999px;--e-btn-r-pressed:999px;--e-btn-bg:var(--primary);--e-btn-fg:var(--on-primary);--e-btn-track:.1px;--e-btn-case:none;--e-btn-shadow:none;--e-btn-shadow-pressed:none;
+  --e-row-r:0;--e-row-bg:transparent;--e-avatar:var(--primary-container);
+  --e-fab:56px;--e-fab-r:16px;--e-fab-r-pressed:16px;--e-fab-bg:var(--primary-container);--e-fab-fg:var(--on-primary-container);
+  --e-fab-shadow:0 1px 3px rgb(0 0 0 / .3),0 4px 8px 3px rgb(0 0 0 / .15);--e-fab-shadow-pressed:0 1px 3px rgb(0 0 0 / .3),0 4px 8px 3px rgb(0 0 0 / .15)}
+.stage[data-era=m3e]{ /* 2025: springs, bigger shapes, emphasized type, medium FAB, containment */
+  --e-dur:var(--sp-default-spatial-ms,296ms);--e-ease:var(--sp-default-spatial,ease);--e-font:'Roboto Flex',Roboto,sans-serif;
+  --e-bg:var(--surface-container);--e-on-bg:var(--on-surface);--e-bar-h:132px;--e-bar-bg:var(--surface-container);--e-bar-fg:var(--on-surface);--e-bar-shadow:none;
+  --e-title:600 34px/40px var(--brand);--e-card-bg:var(--primary-container);--e-card-fg:var(--on-primary-container);--e-card-r:28px;--e-media-r:20px;--e-media:var(--surface-container-lowest,var(--surface));--e-blob:var(--tertiary-container);--e-blob-r:36% 64% 52% 48% / 44% 40% 60% 56%;
+  --e-card-shadow:none;--e-card-title:600 24px/32px var(--brand);
+  --e-btn-h:56px;--e-btn-pad:24px;--e-btn-r:999px;--e-btn-r-pressed:12px;--e-btn-bg:var(--primary);--e-btn-fg:var(--on-primary);--e-btn-track:.15px;--e-btn-case:none;--e-btn-shadow:none;--e-btn-shadow-pressed:none;
+  --e-row-r:20px;--e-row-bg:var(--surface);--e-avatar:var(--tertiary-container);
+  --e-fab:80px;--e-fab-r:20px;--e-fab-r-pressed:12px;--e-fab-bg:var(--tertiary-container);--e-fab-fg:var(--on-tertiary-container);
+  --e-fab-shadow:0 1px 3px rgb(0 0 0 / .3),0 4px 8px 3px rgb(0 0 0 / .15);--e-fab-shadow-pressed:0 1px 3px rgb(0 0 0 / .3),0 4px 8px 3px rgb(0 0 0 / .15)}
+
+.spec{background:var(--surface-container-low);border-radius:28px;padding:28px}
+.spec h3{font:600 28px/36px var(--brand);margin:0 0 4px}
+.spec .year{font:500 14px/20px var(--mono);color:var(--on-surface-variant)}
+.spec p{color:var(--on-surface-variant);margin:12px 0 20px}
+.spec dl{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;margin:0}
+.spec dt{font:500 13px/20px var(--plain);letter-spacing:.5px;color:var(--on-surface-variant);text-transform:uppercase}
+.spec dd{margin:0;font:500 14px/20px var(--mono)}
+.spec-anim{animation:spec-in 400ms var(--ease-emph-decel) both}
+@keyframes spec-in{0%{opacity:0;transform:translateY(12px)}35%{opacity:1}100%{opacity:1;transform:none}}
+
+/* ---------- motion lab ---------- */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:900px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--surface-container-low);border-radius:28px;padding:24px}
+.panel h3{font:600 22px/28px var(--brand);margin:0 0 4px}
+.panel .hint{color:var(--on-surface-variant);font-size:14px;line-height:20px;margin:0 0 16px}
+#plot{width:100%;height:auto;display:block}
+#plot .grid{stroke:var(--outline-variant);stroke-width:1}
+#plot .axis{fill:var(--on-surface-variant);font:500 11px var(--mono)}
+#plot path.curve{fill:none;stroke-width:3;stroke-linecap:round;transition:opacity 200ms}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend button{border:0;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border-radius:8px;background:var(--surface-container-high);color:var(--on-surface);font:500 13px/16px var(--plain);cursor:pointer}
+.legend button[aria-pressed=false]{opacity:.45}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.lanes{display:flex;flex-direction:column;gap:10px}
+.lane{position:relative;height:44px;border-radius:999px;background:var(--surface-container-high);display:flex;align-items:center;padding:0 16px}
+.lane span{position:relative;z-index:1;font:500 13px/16px var(--plain);color:var(--on-surface-variant)}
+.lane span b{font:500 12px var(--mono);color:var(--on-surface);margin-left:6px}
+.dot{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:var(--c);box-shadow:0 2px 6px rgb(0 0 0 / .2)}
+.lane.go .dot{transform:translateX(calc(var(--lane-w) - 44px))}
+.lab-actions{display:flex;gap:12px;margin-top:16px;align-items:center}
+.lab-actions small{color:var(--on-surface-variant)}
+
+/* ---------- shapes ---------- */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tile{aspect-ratio:1;border-radius:24px;background:var(--surface-container-low);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;color:var(--on-surface-variant);font:500 12px/16px var(--plain);letter-spacing:.5px;padding:12px}
+.tile svg{width:64%;height:64%;overflow:visible}
+.tile path{fill:var(--c,var(--primary))}
+
+/* ---------- example ---------- */
+.example{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.example{grid-template-columns:1fr}}
+.phone{width:380px;max-width:100%;height:760px;border-radius:44px;padding:10px;background:var(--inverse-surface);margin:0 auto;box-shadow:0 40px 80px -40px rgb(0 0 0 / .45)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.checks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks .ms{color:var(--primary)}
+
+/* ---------- self-improving loop ---------- */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+@media (max-width:900px){.loop{grid-template-columns:1fr 1fr}}
+.step{border-radius:28px;padding:24px;background:var(--surface-container-low);position:relative;counter-increment:step}
+.step:nth-child(1){border-radius:48px 12px 12px 48px}
+.step:nth-child(4){border-radius:12px 48px 48px 12px}
+.step:nth-child(2),.step:nth-child(3){border-radius:12px}
+.step .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--primary-container);color:var(--on-primary-container);margin-bottom:16px}
+.step:nth-child(even) .ic{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.step h3{font:600 20px/28px var(--brand);margin:0 0 6px}
+.step h3::before{content:"0" counter(step) "  ";font:500 13px var(--mono);color:var(--on-surface-variant)}
+.step p{margin:0;color:var(--on-surface-variant);font-size:15px;line-height:22px}
+.evidence{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.evidence span{height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--outline-variant);font:500 13px var(--mono);color:var(--on-surface-variant)}
+.evidence span.ok{background:var(--secondary-container);color:var(--on-secondary-container);box-shadow:none}
+
+/* ---------- install ---------- */
+.install{background:var(--inverse-surface);color:var(--inverse-on-surface);border-radius:48px;padding:48px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+@media (max-width:900px){.install{grid-template-columns:1fr;padding:28px;border-radius:28px}}
+.install h2{margin-top:0}
+.install .sub{color:inherit;opacity:.75;margin-bottom:0}
+pre{margin:0;position:relative;background:color-mix(in oklch,var(--inverse-surface) 88%,var(--inverse-on-surface));border-radius:20px;padding:64px 24px 24px;
+  white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/22px var(--mono);letter-spacing:0}
+pre .c{opacity:.55}
+.copy{position:absolute;top:10px;right:10px;background:var(--inverse-primary);color:var(--inverse-surface)}
+.tree{font:400 13px/20px var(--mono);opacity:.8;margin-top:20px;white-space:pre}
+
+footer{padding:64px 0 48px;color:var(--on-surface-variant);font-size:14px;line-height:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* ---------- snackbar ---------- */
+.snackbar{position:fixed;left:50%;bottom:24px;min-height:48px;min-width:280px;max-width:min(560px,calc(100% - 32px));border-radius:4px;background:var(--inverse-surface);color:var(--inverse-on-surface);
+  display:flex;align-items:center;padding:0 16px;font:400 14px/20px var(--plain);z-index:20;opacity:0;pointer-events:none;
+  transform:translateX(-50%) scale(.8);box-shadow:0 2px 6px 2px rgb(0 0 0 / .15),0 1px 2px rgb(0 0 0 / .3);
+  transition:opacity var(--sp-fast-effects-ms,108ms) var(--sp-fast-effects,linear),transform var(--sp-fast-spatial-ms,272ms) var(--sp-fast-spatial,ease)}
+.snackbar.show{opacity:1;transform:translateX(-50%) scale(1)}
+
+/* ---------- scroll reveal: container first, stagger 40ms ---------- */
+.reveal{opacity:0;transform:translateY(24px)}
+.reveal.in{opacity:1;transform:none;transition:opacity 400ms var(--ease-emph-decel) var(--d,0ms),transform 500ms var(--ease-emph-decel) var(--d,0ms)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:120ms!important;transition-timing-function:linear!important;animation-duration:120ms!important}
+  .reveal{opacity:1;transform:none}
+  .lane.go .dot,.stage *{transform:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Material Design skill, home"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="logoShape"/></svg>Material&nbsp;skill</a>
+    <nav class="navlinks" aria-label="Sections">
+      <a class="stateful" href="#eras">Eras</a><a class="stateful" href="#motion">Motion</a><a class="stateful" href="#shapes">Shapes</a>
+      <a class="stateful" href="#example">Example</a><a class="stateful" href="#loop">Self-improving</a><a class="stateful" href="#install">Install</a>
+    </nav>
+    <button class="icon-btn stateful" id="themeBtn" aria-label="Toggle dark theme"><span class="ms">dark_mode</span></button>
+    <a class="btn s outlined stateful" href="https://github.com/neckmnull/material-design-skill"><span class="ms" style="font-size:18px">code</span>GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal"><span class="ms fill" style="font-size:18px">auto_awesome</span>A Claude Code skill · MD1 → M3 Expressive</span>
+      <h1 class="reveal" style="--d:40ms">Material, from <em>paper</em> to <em>springs</em>.</h1>
+      <p class="lede reveal" style="--d:80ms">One skill that knows every Material Design era: tokens, curves, springs, choreography, delays and the rules behind them. It writes Web, Compose and Flutter, and it gets better every time it is used.</p>
+      <div class="cta reveal" style="--d:120ms">
+        <a class="btn m filled stateful" href="#install"><span class="ms fill">download</span>Install the skill</a>
+        <a class="btn m tonal stateful" href="#eras"><span class="ms">play_arrow</span>See the eras</a>
+      </div>
+      <div class="seeds reveal" style="--d:160ms" role="group" aria-label="Seed color">
+        <span class="seeds-label">SEED COLOR — the whole page re-tones</span>
+        <button class="seed" style="--sh:300" aria-pressed="true" aria-label="Violet seed"></button>
+        <button class="seed" style="--sh:250" aria-pressed="false" aria-label="Blue seed"></button>
+        <button class="seed" style="--sh:160" aria-pressed="false" aria-label="Green seed"></button>
+        <button class="seed" style="--sh:55" aria-pressed="false" aria-label="Amber seed"></button>
+        <button class="seed" style="--sh:15" aria-pressed="false" aria-label="Rose seed"></button>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg id="heroShape" viewBox="0 0 100 100"><path/></svg>
+      <svg id="heroShape2" viewBox="0 0 100 100"><path/></svg>
+      <div class="hero-chip"><span class="ms fill">bolt</span>fastSpatial <b>800 / 0.6</b></div>
+      <div class="hero-chip two"><span class="ms fill">timer</span>fade through <b>450ms · 35%</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="eras">
+  <div class="wrap">
+    <div class="kicker">01 — ERAS</div>
+    <h2>One screen, four eras.</h2>
+    <p class="sub">Switch eras and watch the same screen re-dress itself, each change moving with that era's own motion: the 300ms FastOutSlowIn of 2014, the emphasized curve of Material 3, the springs of Expressive. Press the button and the FAB to feel each era's states.</p>
+    <div class="group" role="group" aria-label="Material version">
+      <button class="btn stateful" data-era="md1" aria-pressed="false">MD1 · 2014</button>
+      <button class="btn stateful" data-era="md2" aria-pressed="false">MD2 · 2018</button>
+      <button class="btn stateful" data-era="m3" aria-pressed="false">M3 · 2021</button>
+      <button class="btn stateful" data-era="m3e" aria-pressed="true">M3 Expressive · 2025</button>
+    </div>
+    <div class="eras">
+      <div class="device"><div class="stage" id="stage" data-era="m3e">
+        <div class="e-bar"><span class="t">Inbox</span></div>
+        <div class="e-body">
+          <div class="e-card"><div class="media"></div><h4>Weekend in the hills</h4><p>3 photos · shared by Mia</p><button class="e-btn">Open album</button></div>
+          <div class="e-row"><i></i><div><b>Sam Rivera</b><small>Lunch on Friday?</small></div></div>
+          <div class="e-row"><i></i><div><b>Design review</b><small>Slides are ready</small></div></div>
+        </div>
+        <button class="e-fab" aria-label="Compose"><span class="ms">edit</span></button>
+      </div></div>
+      <div class="spec" id="spec" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="wrap">
+    <div class="kicker">02 — MOTION</div>
+    <h2>Every curve, every spring, on one clock.</h2>
+    <p class="sub">The real values from the skill, plotted against time in milliseconds. Easing curves have a fixed duration; springs settle by physics, and the expressive ones overshoot on purpose (spatial only, never opacity).</p>
+    <div class="lab">
+      <div class="panel">
+        <h3>Progress over time</h3>
+        <p class="hint">Toggle a curve to hide it. Spring durations are computed from stiffness and damping.</p>
+        <svg id="plot" viewBox="0 0 520 300" role="img" aria-label="Easing curves and springs plotted over time"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="panel">
+        <h3>Race</h3>
+        <p class="hint">Same distance, each era's motion. Watch where they overshoot and where they settle.</p>
+        <div class="lanes" id="lanes"></div>
+        <div class="lab-actions"><button class="btn m filled stateful" id="race"><span class="ms fill">play_arrow</span>Run</button><small id="raceNote">Curves end on the clock; springs end when they settle.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shapes">
+  <div class="wrap">
+    <div class="kicker">03 — SHAPES</div>
+    <h2>Shapes that breathe.</h2>
+    <p class="sub">M3 Expressive ships 35 MaterialShapes that morph into each other. Hover or focus a tile to morph it into a circle on the expressive fastSpatial spring. These are polar approximations drawn in the browser, not Google's polygon data.</p>
+    <div class="shapes" id="shapeGrid"></div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap example">
+    <div class="phone"><iframe src="examples/tasks-m3-expressive.html" title="Live M3 Expressive tasks app built with the skill" loading="lazy"></iframe></div>
+    <div>
+      <div class="kicker">04 — LIVE EXAMPLE</div>
+      <h2>A real screen, built by the skill.</h2>
+      <p class="sub">A tasks app in M3 Expressive, written in one HTML file from the skill's references and then tested in a browser. Everything on it is live.</p>
+      <ul class="checks">
+        <li><span class="ms fill">check_circle</span>Springs converted to CSS <code>linear()</code>, matching Google's stiffness/damping tokens within 3ms</li>
+        <li><span class="ms fill">check_circle</span>Button group whose pressed item widens 15%, buttons morphing from pill to square when pressed</li>
+        <li><span class="ms fill">check_circle</span>FAB menu with staggered items, snackbar that lifts the FAB, dialog with the M3 fade (400 / 150ms)</li>
+        <li><span class="ms fill">check_circle</span>Fade through between tabs via View Transitions (450ms, 35% handoff)</li>
+        <li><span class="ms fill">check_circle</span>Loading indicator morphing through 7 shapes every 650ms, plus a reduced-motion fallback</li>
+      </ul>
+      <a class="btn m tonal stateful" href="examples/tasks-m3-expressive.html" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open full screen</a>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <div class="kicker">05 — SELF-IMPROVING</div>
+    <h2>It learns, but only from evidence.</h2>
+    <p class="sub">The last step of every task is a review. When something was wrong or missing, the skill patches its own references and logs the lesson in <code>LEARNINGS.md</code>. A guess never becomes a number.</p>
+    <div class="loop">
+      <div class="step reveal"><div class="ic"><span class="ms fill">menu_book</span></div><h3>Read</h3><p>Every task starts with the user's preferences and the list of open gaps.</p></div>
+      <div class="step reveal" style="--d:40ms"><div class="ic"><span class="ms fill">visibility</span></div><h3>Notice</h3><p>A user correction, a broken snippet, a failed contrast check, a value that had to be guessed.</p></div>
+      <div class="step reveal" style="--d:80ms"><div class="ic"><span class="ms fill">verified</span></div><h3>Prove</h3><p>A fix needs a Google source or a measurement. A guess only becomes an "open gap".</p></div>
+      <div class="step reveal" style="--d:120ms"><div class="ic"><span class="ms fill">published_with_changes</span></div><h3>Patch &amp; log</h3><p>Edit the smallest piece of a reference, add an L-entry, then run <code>validate.py</code>.</p></div>
+    </div>
+    <div class="evidence"><span class="ok">verified-source</span><span class="ok">verified-test</span><span>user-preference → defaults only</span><span>inferred → open gap only</span></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="install">
+      <div>
+        <div class="kicker" style="color:var(--inverse-primary)">06 — INSTALL</div>
+        <h2>Two commands.</h2>
+        <p class="sub">Copy the folder into your Claude Code skills directory. It triggers when you ask for Material Design, Material You, M3, "Google style" or Android-style UI, or for Google-like motion.</p>
+        <div class="tree">google-material-design/
+├── SKILL.md            version picker, rules, cheat sheet
+├── LEARNINGS.md        what real use taught it
+├── references/         md1 · md2-gm2 · m3 · m3-expressive
+│                       motion · interaction · web · compose · flutter
+├── examples/           known-good M3E screen
+└── scripts/validate.py integrity check</div>
+      </div>
+      <pre id="code"><button class="btn s copy stateful" id="copyBtn"><span class="ms" style="font-size:18px">content_copy</span>Copy</button><span class="c"># macOS / Linux</span>
+git clone https://github.com/neckmnull/material-design-skill
+cp -r material-design-skill/google-material-design ~/.claude/skills/
+
+<span class="c"># Windows (PowerShell)</span>
+git clone https://github.com/neckmnull/material-design-skill
+Copy-Item -Recurse material-design-skill\google-material-design `
+  "$env:USERPROFILE\.claude\skills\"</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built with the skill itself · tokens from Google's open-source Compose, MDC, Flutter and Material Web code.</span>
+    <span>Not affiliated with Google. Material Design is a trademark of Google LLC.</span>
+  </div>
+</footer>
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== springs -> CSS linear() (the skill's generator, motion.md §8) ===== */
+function springX(k, z, t) {
+  const w0 = Math.sqrt(k);
+  if (z < 1) { const wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)); }
+  return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+}
+function settleTime(k, z, settle = 0.01) {
+  if (z < 1) return -Math.log(settle) / (z * Math.sqrt(k));
+  let end = 0; for (let t = 0; t < 5; t += 0.001) if (1 - springX(k, z, t) > settle) end = t; return end;
+}
+function springToLinear(k, z, points = 40) {
+  const end = settleTime(k, z), stops = [];
+  for (let i = 0; i <= points; i++) { const v = i === points ? 1 : +springX(k, z, end * i / points).toFixed(4); stops.push(i === 0 || i === points ? `${v}` : `${v} ${(100 * i / points).toFixed(1)}%`); }
+  return { ms: Math.ceil(end * 1000), easing: `linear(${stops.join(', ')})` };
+}
+const SPR = { 'fast-spatial': [800, .6], 'default-spatial': [380, .8], 'slow-spatial': [200, .8], 'fast-effects': [3800, 1], 'default-effects': [1600, 1] };
+for (const [n, [k, z]] of Object.entries(SPR)) { const s = springToLinear(k, z); document.documentElement.style.setProperty(`--sp-${n}`, s.easing); document.documentElement.style.setProperty(`--sp-${n}-ms`, s.ms + 'ms'); }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ===== theme ===== */
+const rootEl = document.documentElement;
+rootEl.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const themeIcon = () => document.querySelector('#themeBtn .ms').textContent = rootEl.dataset.theme === 'dark' ? 'light_mode' : 'dark_mode';
+themeIcon();
+document.getElementById('themeBtn').onclick = () => { rootEl.dataset.theme = rootEl.dataset.theme === 'dark' ? 'light' : 'dark'; themeIcon(); };
+
+/* ===== seed color ===== */
+document.querySelectorAll('.seed').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seed').forEach(o => o.setAttribute('aria-pressed', o === b));
+  rootEl.style.setProperty('--h', b.style.getPropertyValue('--sh'));
+});
+
+/* ===== top bar color on scroll ===== */
+const bar = document.getElementById('topbar');
+addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* ===== ripple (M3: 75ms in, 225ms grow, 150ms out) ===== */
+document.addEventListener('pointerdown', e => {
+  const host = e.target.closest('.stateful'); if (!host || reduce.matches) return;
+  const r = host.getBoundingClientRect(), max = Math.max(r.width, r.height);
+  const end = Math.hypot(Math.max(e.clientX - r.left, r.right - e.clientX), Math.max(e.clientY - r.top, r.bottom - e.clientY)) * 2;
+  const dot = document.createElement('span'); dot.className = 'ripple';
+  Object.assign(dot.style, { width: end + 'px', height: end + 'px', left: (e.clientX - r.left - end / 2) + 'px', top: (e.clientY - r.top - end / 2) + 'px' });
+  host.appendChild(dot);
+  dot.animate([{ transform: `scale(${0.3 * max / end})` }, { transform: 'scale(1)' }], { duration: 225, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+  dot.animate([{ opacity: 0 }, { opacity: .1 }], { duration: 75, fill: 'forwards' });
+  const off = () => dot.animate([{ opacity: .1 }, { opacity: 0 }], { duration: 150, delay: 75, fill: 'forwards' }).onfinish = () => dot.remove();
+  host.addEventListener('pointerup', off, { once: true }); host.addEventListener('pointerleave', off, { once: true });
+});
+
+/* ===== shapes (polar approximations of MaterialShapes) ===== */
+const N = 144, TAU = Math.PI * 2;
+const poly = (n, round, rot = 0) => t => { const s = TAU / n, u = (((t + rot) % s) + s) % s - s / 2; return (1 - round) * Math.cos(Math.PI / n) / Math.cos(u) + round; };
+const ellipse = (a, b) => t => a * b / Math.hypot(b * Math.cos(t), a * Math.sin(t));
+const rhombus = (a, b) => t => .8 / (Math.abs(Math.cos(t)) / a + Math.abs(Math.sin(t)) / b) + .2 * ellipse(a, b)(t); // softened corners
+const SHAPES = {
+  Circle: () => 1, 'Cookie 4': t => 1 + .12 * Math.cos(4 * t), 'Cookie 6': t => 1 + .09 * Math.cos(6 * t), 'Cookie 9': t => 1 + .07 * Math.cos(9 * t),
+  'Cookie 12': t => 1 + .05 * Math.cos(12 * t), Sunny: t => 1 + .05 * Math.cos(8 * t), 'Very sunny': t => 1 + .11 * Math.cos(8 * t),
+  'Soft burst': t => 1 + .1 * Math.cos(10 * t), Flower: t => .74 + .26 * Math.abs(Math.cos(4 * t)), 'Clover 4': t => .58 + .42 * Math.abs(Math.cos(2 * t)),
+  'Clover 8': t => .72 + .28 * Math.abs(Math.cos(4 * t)), Pentagon: poly(5, .22, Math.PI / 2), Diamond: rhombus(.78, 1), Gem: poly(6, .14),
+  Pill: ellipse(1, .55), Oval: ellipse(1, .78),
+};
+const sample = f => Array.from({ length: N }, (_, i) => f(i / N * TAU));
+const toPath = (r, rot = 0, cx = 50, R = 46) => { const m = Math.max(...r); return r.map((v, i) => { const t = i / N * TAU + rot; return `${i ? 'L' : 'M'}${(cx + Math.cos(t) * v / m * R).toFixed(2)},${(cx + Math.sin(t) * v / m * R).toFixed(2)}`; }).join('') + 'Z'; };
+const mix = (a, b, p) => a.map((v, i) => v + (b[i] - v) * p);
+const S = Object.fromEntries(Object.entries(SHAPES).map(([k, f]) => [k, sample(f)]));
+
+/* spring animator for a single value */
+function springTo(state, target, k, z, onFrame) {
+  state.target = target; if (state.raf) return;
+  let last = performance.now(); const w0 = Math.sqrt(k);
+  const step = now => {
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    const a = -k * (state.x - state.target) - 2 * z * w0 * state.v; state.v += a * dt; state.x += state.v * dt; onFrame(state.x);
+    if (Math.abs(state.x - state.target) < .001 && Math.abs(state.v) < .01) { state.x = state.target; onFrame(state.x); state.raf = 0; return; }
+    state.raf = requestAnimationFrame(step);
+  };
+  state.raf = requestAnimationFrame(step);
+}
+const grid = document.getElementById('shapeGrid');
+const tones = ['var(--primary)', 'var(--tertiary)', 'var(--secondary)', 'var(--on-primary-container)'];
+Object.keys(S).forEach((name, i) => {
+  const b = document.createElement('button'); b.className = 'tile stateful reveal'; b.style.setProperty('--d', (i % 8) * 40 + 'ms'); b.style.setProperty('--c', tones[i % 4]);
+  b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path/></svg>${name}`; b.setAttribute('aria-label', `${name} shape`);
+  const p = b.querySelector('path'), st = { x: 0, v: 0, raf: 0 };
+  const draw = x => p.setAttribute('d', toPath(mix(S[name], S.Circle, x), x * Math.PI / 4));
+  draw(0);
+  const go = to => reduce.matches ? draw(to) : springTo(st, to, 800, .6, draw);
+  b.addEventListener('pointerenter', () => go(1)); b.addEventListener('pointerleave', () => go(0));
+  b.addEventListener('focus', () => go(1)); b.addEventListener('blur', () => go(0));
+  grid.appendChild(b);
+});
+
+/* hero + logo: loading-indicator choreography (morph every N ms on spring 200/0.6, +90deg per morph, slow global spin) */
+function morphLoop(svgPath, seq, { every = 650, spin = 4666, R = 46 } = {}) {
+  let idx = 0, from = S[seq[0]], to = from, x = 1, v = 0, morphs = 0, t0 = performance.now(), last = t0, lastSwitch = t0;
+  const k = 200, z = .6, w0 = Math.sqrt(k);
+  if (reduce.matches) { svgPath.setAttribute('d', toPath(S[seq[0]], 0, 50, R)); return; }
+  const frame = now => {
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    if (now - lastSwitch >= every) { lastSwitch = now; idx = (idx + 1) % seq.length; from = mix(from, to, x); to = S[seq[idx]]; x = 0; v = 0; morphs++; }
+    v += (-k * (x - 1) - 2 * z * w0 * v) * dt; x += v * dt;
+    const rot = ((now - t0) / spin) * TAU + (morphs + x - 1) * Math.PI / 2;
+    svgPath.setAttribute('d', toPath(mix(from, to, x), rot, 50, R));
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+morphLoop(document.querySelector('#heroShape path'), ['Soft burst', 'Cookie 9', 'Pentagon', 'Pill', 'Sunny', 'Cookie 4', 'Oval'], { every: 2200, spin: 40000 });
+morphLoop(document.querySelector('#heroShape2 path'), ['Clover 4', 'Gem', 'Flower', 'Diamond', 'Cookie 6'], { every: 2600, spin: -30000 });
+morphLoop(document.getElementById('logoShape'), ['Soft burst', 'Cookie 9', 'Pentagon', 'Pill', 'Sunny', 'Cookie 4', 'Oval'], { R: 22 });
+document.getElementById('logoShape').closest('svg').setAttribute('viewBox', '28 28 44 44');
+
+/* ===== eras ===== */
+const ERAS = {
+  md1: { name: 'Material Design 1', year: '2014 – 2017 · Lollipop', text: 'Paper and ink. Surfaces are 1dp sheets lit by a key light and an ambient light; motion carries mass and moves along arcs.',
+    rows: [['Curve', 'standard 0.4, 0, 0.2, 1'], ['Durations', 'enter 225 · exit 195 · base 300 · max 400ms'], ['Stagger', '≤ 20ms between items'], ['Corners', '2dp, FAB a circle'], ['Elevation', 'card 2→8 · FAB 6→12 · dialog 24'], ['Ripple', 'ink, opacity 0.25'], ['Buttons', 'ALL CAPS, 36dp tall, 88dp min width']] },
+  md2: { name: 'Material Design 2', year: '2018 – 2021 · Material Theming', text: 'Theming takes over: color, type and shape become brand dials. The four transition patterns arrive: container transform, shared axis, fade through and fade.',
+    rows: [['Curve', 'standard 0.4, 0, 0.2, 1 · decel 0, 0, 0.2, 1'], ['Fade', 'enter 150 · exit 75ms'], ['Fade through', '300ms, handoff at 30%, scale 0.92→1'], ['Corners', '4px small & medium'], ['States', 'hover 4 · focus 12 · press 12%'], ['Dark theme', '#121212 + white overlay by elevation'], ['Buttons', 'ALL CAPS, tracking 1.25']] },
+  m3: { name: 'Material 3 · Material You', year: '2021 · Android 12', text: 'Color comes from your wallpaper. Elevation becomes tone rather than shadow, buttons become pills, and the emphasized curve leads the motion. This stage uses the seed chosen above.',
+    rows: [['Curve', 'emph-decel 0.05, 0.7, 0.1, 1'], ['Tokens', 'short 50–200 · medium 250–400 · long 450–600'], ['Transitions', 'container 500/400 · fade through 450 @35%'], ['Corners', '4 · 8 · 12 · 16 · 28 · full'], ['States', 'hover 8 · focus 10 · press 10 · drag 16%'], ['Elevation', 'tonal surface containers'], ['Buttons', 'sentence case, 40dp pill']] },
+  m3e: { name: 'M3 Expressive', year: '2025 – 2026 · Android 16', text: 'Springs replace curves. Shapes morph, buttons squash from pill to square, the key action gets bigger. Google reports key elements found up to 4× faster in its tests.',
+    rows: [['Spatial', 'fast 800/0.6 · default 380/0.8 · slow 200/0.8'], ['Effects', '3800 · 1600 · 800, ζ 1 (never bounce)'], ['Press', 'pill → 12dp on the effects spring'], ['Sizes', 'buttons 32 · 40 · 56 · 96 · 136'], ['FAB', 'medium 80dp, corner 20'], ['Shapes', '35 MaterialShapes, morphable'], ['Type', 'emphasized: +1 weight step']] },
+};
+const stage = document.getElementById('stage'), spec = document.getElementById('spec');
+function setEra(id) {
+  stage.dataset.era = id;
+  document.querySelectorAll('.group .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.era === id));
+  const e = ERAS[id];
+  spec.innerHTML = `<h3>${e.name}</h3><div class="year">${e.year}</div><p>${e.text}</p><dl>${e.rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  spec.classList.remove('spec-anim'); void spec.offsetWidth; spec.classList.add('spec-anim');
+}
+document.querySelectorAll('.group .btn').forEach(b => b.onclick = () => setEra(b.dataset.era));
+setEra('m3e');
+
+/* ===== motion lab ===== */
+const cubic = (x1, y1, x2, y2) => t => { // solve bezier x(u)=t, return y(u)
+  let u = t; for (let i = 0; i < 8; i++) { const x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u * u * x2 + u ** 3 - t; const dx = 3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(dx) < 1e-6) break; u -= x / dx; u = Math.min(1, Math.max(0, u)); }
+  return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u * u * y2 + u ** 3;
+};
+const CURVES = [
+  { id: 'md', label: 'MD1/MD2 standard · 300ms', c: 'oklch(.62 .15 250)', ms: 300, f: cubic(.4, 0, .2, 1), css: 'cubic-bezier(.4,0,.2,1)' },
+  { id: 'm3d', label: 'M3 emphasized-decelerate · 400ms', c: 'oklch(.62 .17 300)', ms: 400, f: cubic(.05, .7, .1, 1), css: 'cubic-bezier(.05,.7,.1,1)' },
+  { id: 'm3s', label: 'M3 standard · 300ms', c: 'oklch(.65 .14 200)', ms: 300, f: cubic(.2, 0, 0, 1), css: 'cubic-bezier(.2,0,0,1)' },
+  { id: 'stdf', label: 'Standard fastSpatial 1400/0.9', c: 'oklch(.66 .15 150)', spring: [1400, .9] },
+  { id: 'exf', label: 'Expressive fastSpatial 800/0.6', c: 'oklch(.66 .19 25)', spring: [800, .6] },
+  { id: 'exd', label: 'Expressive defaultSpatial 380/0.8', c: 'oklch(.72 .15 70)', spring: [380, .8] },
+];
+CURVES.forEach(c => { if (c.spring) { const s = springToLinear(...c.spring); c.ms = s.ms; c.css = s.easing; c.f = t => springX(c.spring[0], c.spring[1], t * c.ms / 1000); } });
+const plot = document.getElementById('plot'), W = 520, H = 300, L = 40, B = 30, T = 16, R = 14, maxMs = 450, yMax = 1.15;
+const px = ms => L + (W - L - R) * ms / maxMs, py = v => T + (H - T - B) * (1 - v / yMax);
+let svg = '';
+for (let ms = 0; ms <= maxMs; ms += 50) svg += `<line class="grid" x1="${px(ms)}" x2="${px(ms)}" y1="${T}" y2="${H - B}" opacity="${ms % 100 ? .4 : 1}"/>` + (ms % 100 ? '' : `<text class="axis" x="${px(ms)}" y="${H - 10}" text-anchor="middle">${ms}</text>`);
+for (const v of [0, .5, 1]) svg += `<line class="grid" x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}"/><text class="axis" x="${L - 8}" y="${py(v) + 4}" text-anchor="end">${v}</text>`;
+CURVES.forEach(c => { let d = ''; for (let i = 0; i <= 120; i++) { const ms = maxMs * i / 120, v = ms >= c.ms ? 1 : c.f(ms / c.ms); d += `${i ? 'L' : 'M'}${px(ms).toFixed(1)},${py(v).toFixed(1)}`; }
+  svg += `<path class="curve" data-id="${c.id}" d="${d}" stroke="${c.c}"/>`; });
+plot.innerHTML = svg;
+const legend = document.getElementById('legend'), lanes = document.getElementById('lanes');
+CURVES.forEach(c => {
+  const b = document.createElement('button'); b.setAttribute('aria-pressed', 'true'); b.style.setProperty('--c', c.c); b.innerHTML = `<i></i>${c.label}`;
+  b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); plot.querySelector(`[data-id=${c.id}]`).style.opacity = on ? 1 : .08; };
+  legend.appendChild(b);
+  const lane = document.createElement('div'); lane.className = 'lane'; lane.style.setProperty('--c', c.c);
+  lane.innerHTML = `<div class="dot"></div><span>${c.label.split(' · ')[0].replace(/ \d+\/[\d.]+$/, '')}<b>${c.ms}ms</b></span>`;
+  lane.querySelector('.dot').style.transition = `transform ${c.ms}ms ${c.css}`;
+  lanes.appendChild(lane);
+});
+let raced = false;
+document.getElementById('race').onclick = () => {
+  lanes.querySelectorAll('.lane').forEach(l => { l.style.setProperty('--lane-w', l.clientWidth + 'px'); l.classList.toggle('go', !raced); });
+  raced = !raced; document.querySelector('#race .ms').textContent = raced ? 'replay' : 'play_arrow';
+};
+
+/* ===== copy install ===== */
+const snack = document.getElementById('snackbar'); let st;
+function toast(t) { snack.textContent = t; snack.classList.add('show'); clearTimeout(st); st = setTimeout(() => snack.classList.remove('show'), 4000); }
+document.getElementById('copyBtn').onclick = async () => {
+  const text = [...document.getElementById('code').childNodes].filter(n => n.id !== 'copyBtn').map(n => n.textContent).join('').trim();
+  try { await navigator.clipboard.writeText(text); toast('Install commands copied'); } catch { toast('Copy failed: select the text manually'); }
+};
+
+/* ===== reveal on scroll ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
